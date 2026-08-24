@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+访问二维码.png
+.venv/
+venv/
+.idea/
+*.lnk

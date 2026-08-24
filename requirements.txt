@@ -1,0 +1,12 @@
+# 考研数学与自控辅助学习 —— 依赖清单
+# 使用 Python 3.11 运行：pip install -r requirements.txt
+
+PySide6>=6.5.0          # Qt 界面框架
+matplotlib>=3.7.0       # 绘图库
+sympy>=1.12.0           # 符号计算（求导、积分、极限等）
+numpy>=1.24.0           # 数值计算
+control>=0.10.0         # 控制理论分析（根轨迹、频域、时域等；需 0.10+ 新 API）
+requests>=2.31.0        # HTTP 请求（AI 接口调用）
+flask>=3.0.0            # 移动端 Web 版（手机浏览器访问）
+segno>=1.6.0            # 生成访问二维码（配合 Pillow 输出 PNG）
+waitress>=3.0.0         # 云端部署用的跨平台 WSGI 服务器（Windows 也可装）

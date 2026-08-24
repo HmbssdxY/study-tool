@@ -1,0 +1,9 @@
+# 云端部署依赖清单（不含 PySide6 等桌面组件，减小云端构建体积）
+flask>=3.0.0
+sympy>=1.12.0
+numpy>=1.24.0
+matplotlib>=3.7.0
+control>=0.10.0
+requests>=2.31.0
+segno>=1.6.0
+waitress>=3.0.0

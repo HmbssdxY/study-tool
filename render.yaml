@@ -1,0 +1,12 @@
+# Render 蓝图配置：将本工具部署为免费 Web 服务
+# 用法：把整个项目推送到 GitHub 后，在 Render 里选 "New + Blueprint" 并关联该仓库
+services:
+  - type: web
+    name: study-tool
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements_cloud.txt
+    startCommand: waitress-serve --listen=0.0.0.0:$PORT web_app:app
+    envVars:
+      - key: APP_URL
+        sync: false   # 部署成功后，在 Render 面板里手动填成 https://你的服务名.onrender.com
