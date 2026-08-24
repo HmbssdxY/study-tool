@@ -852,7 +852,14 @@ def get_lan_ip():
 
 
 def public_url():
-    """返回对外访问地址：云端优先用环境变量，本地回退到局域网 IP。"""
+    """返回对外访问地址：优先用当前请求的 Host，其次环境变量，最后局域网 IP。"""
+    try:
+        host = request.host
+        if host:
+            scheme = "https" if (request.is_secure or "pythonanywhere.com" in host or "onrender.com" in host) else "http"
+            return f"{scheme}://{host}"
+    except RuntimeError:
+        pass
     env = os.environ.get("APP_URL") or os.environ.get("RENDER_EXTERNAL_URL")
     if env:
         return env.rstrip("/")
